@@ -1,0 +1,68 @@
+local _, FEQ = ...
+
+-- ============================================================================
+-- Registre des campagnes ForeverEpicQuests
+-- ============================================================================
+-- Aucune campagne n'est pre-generee ici pour le moment.
+-- Pour ajouter une campagne, creez un fichier dedie (et ajoutez-le dans le .toc)
+-- ou appelez directement :
+--   FEQ.CampaignManager:RegisterCampaign({ ... })
+--   ou depuis un module externe : ForeverEpicQuests:RegisterCampaign({ ... })
+--
+-- Structure attendue d'une campagne :
+-- {
+--     id = "campagne_01",             -- Identifiant unique
+--     order = 1,                      -- Ordre de deblocage sequentiel (1, 2, 3...)
+--     title = "Titre de la campagne",
+--     zoneLabel = "Nom de zone affiche sur la carte", -- Optionnel
+--     levelRange = "LV 20-30",        -- Optionnel (coin bas-gauche de la carte)
+--     icon = "Interface\\Icons\\INV_Misc_Map_01", -- Optionnel
+--     bannerColor = { 0.16, 0.28, 0.24 }, -- Optionnel (teinte RVB de la carte)
+--     bannerTexture = "Interface\\AddOns\\ForeverEpicQuests\\Media\\Banners\\ma_banniere", -- Optionnel (.tga/.blp custom 512x128)
+--     showIconOnCard = false,         -- Optionnel (false masque la petite icone sur la carte si bannerTexture est fourni)
+--     description = "Resume...",
+--     minLevel = 1,                   -- Optionnel
+--     requires = { "campagne_00" },   -- Optionnel (sinon suit automatiquement `order`)
+--     sequentialQuests = true,        -- true par defaut : quetes debloquees l'une apres l'autre
+--     quests = {
+--         {
+--             id = "quete_01",
+--             title = "Titre de la quete",
+--             description = "Texte narratif affiche dans le pop-up...",
+--             trigger = {
+--                 -- Type "coords" : pop-up quand le joueur approche des coordonnees
+--                 -- Type "npc"    : pop-up quand le joueur approche/cible/parle au PNJ
+--                 -- Type "auto"   : pop-up automatique des que la quete est disponible
+--                 -- Type "event"  : pop-up sur evenement WoW (ex: "PLAYER_LEVEL_UP")
+--                 type = "npc",
+--                 npcID = 12345,
+--                 mapID = 1429,       -- Optionnel pour "npc", requis pour "coords"
+--                 x = 45.2,           -- Coordonnee X (0-100) via /feq coords
+--                 y = 62.8,           -- Coordonnee Y (0-100) via /feq coords
+--                 radius = 2.0,       -- Rayon de detection
+--                 sourceLabel = "PNJ : Nom du PNJ",
+--                 once = false,       -- true pour n'afficher le pop-up qu'une seule fois
+--                 cooldown = 30,      -- Secondes avant re-affichage si "Plus tard"
+--             },
+--             steps = {
+--                 {
+--                     id = "step_1",
+--                     title = "Nom de l'etape",
+--                     description = "Instructions de l'etape",
+--                     objectives = {
+--                         {
+--                             id = "obj_1",
+--                             type = "coords", -- "coords" | "npc" | "kill" | "custom"
+--                             text = "Explorer les ruines",
+--                             mapID = 1429,
+--                             x = 48.0,
+--                             y = 60.5,
+--                             radius = 1.5,
+--                             requiredCount = 1,
+--                         },
+--                     },
+--                 },
+--             },
+--         },
+--     },
+-- }

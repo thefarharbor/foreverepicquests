@@ -1,0 +1,24 @@
+## Interface: 16001
+## Title: Forever Epic Quests
+## Notes: Systeme de campagnes de quetes narratives et declencheurs contextuels pour WoW Forever.
+## Author: ForeverEpicQuests
+## Version: 0.1.0
+## SavedVariables: ForeverEpicQuestsDB
+## SavedVariablesPerCharacter: ForeverEpicQuestsCharDB
+
+# Core
+Core\Init.lua
+Core\CampaignManager.lua
+Core\ObjectiveTracker.lua
+Core\TriggerEngine.lua
+
+# UI
+UI\PopupFrame.lua
+UI\JournalFrame.lua
+
+# Campaigns (enregistrees ici dans l'ordre ou via fichier dedie)
+Campaigns\Registry.lua
+Campaigns\Campaign01_Hautebrande.lua
+
+# Commands
+Core\SlashCommands.lua
